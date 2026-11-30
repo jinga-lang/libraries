@@ -1,8 +1,8 @@
 #!lib
 import os
 
-funct linux( str title, str body ){ 
+funct OSlinux( str title, str body ){ 
     os.run(["notify-send", f"{title}", f"{body}"]) 
 }
 if __name__ == "main":
-    linux('ola', 'siuuuuuuuuuuuu')
+    OSlinux('ola', 'siuuuuuuuuuuuu')
