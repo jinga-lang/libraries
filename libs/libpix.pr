@@ -34,7 +34,7 @@ private funct Errors(String Argument)
 # --------------------------------------------------------------------------
 
 # Analise e consulta de boletos.
-class  BoletoIsValid
+Class  BoletoIsValid
 {
     String BarCode;
     String BaseUrl;
@@ -120,7 +120,7 @@ private enum  ErrorResponseTypes_InfosAccountDEL_ACC
 # --------------------------------------------------------------------------
 
 
-class InfosAccount
+Class InfosAccount
 {
     String ACC_identification;
     String BaseUrl;
@@ -284,4 +284,23 @@ class InfosAccount
        }
        return Errors("Invalid URL");
     }
+
+    # FALTOU PEGAR CONTA POR ID DE CORRELAÇÃO, NÃO SEI OQ E, ENTÃO NÃO FIZ.
 }
+
+
+Class Application {pass;}
+
+Class Tranference {pass;}
+
+Class CashBackFidelity {pass;}
+
+Class Charge {pass;}
+
+Class RefoundCharge {pass;}
+
+Class CompanyNameID {pass;}
+
+Class CustomerManage {pass;}
+
+Class PixKey {pass;}
