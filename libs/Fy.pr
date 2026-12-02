@@ -4,5 +4,13 @@ import os
 funct OSlinux( str title, str body ){ 
     os.run(["notify-send", f"{title}", f"{body}"]) 
 }
+
+funct OSwindows( str title, str body ){
+    pass;
+}
+
+funct OSmac( str title, str body ){
+    pass;
+}
 if __name__ == "main":
     OSlinux('ola', 'siuuuuuuuuuuuu')
