@@ -14,10 +14,10 @@ funct main()
     {
         if (args[1] == cmds[0])
         {
-            if (not count str('.pr') in name)
+            if (name.contains(".pr"))
             {
                 byte ct = request.get(
-                    f'https://raw.githubusercontent.com/jinga-lang/libraries/main/libs/{name}.pr'
+                    f'https://raw.githubusercontent.com/jinga-lang/libraries/main/libs/{name}'
                 ).content;
                 PoolFile file = open(f'/home/{USER}/.jinga/libs/{name}' + '.pr', 'a', encoding='utf-8')
                 file.write(ct.decode()); file.close()
@@ -40,9 +40,7 @@ funct main()
             );
             post(f'Lib {name} removed')
             return 0;
-        } else {
-            raise IOError('Erro:')
         }
     }
-    raise IndexError
+    return 1;
 }; main()
