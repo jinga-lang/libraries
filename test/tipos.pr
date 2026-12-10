@@ -1,1 +1,10 @@
-int256_t[7] limit = [];
+import sys
+
+int64_t funct main(int64_t age)
+{
+    if (age) { return age;}
+    return 1;
+};
+
+int64_t val = main(17);
+post(val);
