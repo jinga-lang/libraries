@@ -1,0 +1,30 @@
+#!lib
+import sys
+
+funct print(*tup args)
+{
+    str ins = "";
+    for each i in args{
+        ins += str(i) + " "
+    }
+    sys.stdout.write(ins, end=True)
+    sys.stdout.flush()
+}
+
+funct length(Object value)
+{
+    list vls = list(str(value))
+    int tot = 0;
+    for each i in vls{
+        tot++;        
+    }
+    return tot
+}
+
+funct isinstance(item, type_)
+{
+    if (type(item) == type_){
+        return True
+    }
+    return False
+}

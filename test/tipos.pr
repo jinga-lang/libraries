@@ -6,5 +6,5 @@ int64_t funct main(int64_t age)
     return 1;
 };
 
-int64_t val = main(17);
+int64_t val = main(3000000000000000000);
 post(val);
