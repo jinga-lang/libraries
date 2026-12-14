@@ -1,6 +1,6 @@
-flo M_PI    = 3.14159265358979323846;
-flo M_E     = 2.71828182845904523536; 
-flo M_SQRT2 = 1.41421356237309504880;
+flo64_t M_PI    = 3.14159265358979323846;
+flo64_t M_E     = 2.71828182845904523536; 
+flo64_t M_SQRT2 = 1.41421356237309504880;
 
 funct sin(flo num) {
     flo rad = num * (3.14159265 / 180.0); 
@@ -60,13 +60,10 @@ funct exp(flo num) {
     return 1.0 +   num + (x2 / 2.0) + (x3 / 6.0) + (x4 / 24.0) + (x5 / 120.0);
 }
 
-funct hypot(flo x, flo y) {
-    return sqrt((x * x) + (y * y));
-}
+funct hypot(flo x, flo y) { return sqrt((x * x) + (y * y)); }
 
 funct floor(flo num) {
-    object i = num;
-    flo f = i;
+    flo f = num;
     if (num < 0.0) {
         if (num != f) {
             return f - 1.0;
@@ -76,8 +73,7 @@ funct floor(flo num) {
 }
 
 funct ceil(flo num) {
-    object i = num;
-    flo f = i;
+    flo f = num;
     if (num > 0.0) {
         if (num != f) {
             return f + 1.0;
@@ -86,26 +82,17 @@ funct ceil(flo num) {
     return f;
 }
 
-funct round(flo num) {
-    if (num < 0.0) {
-        return floor(num - 0.5);
-    }
-    return floor(num + 0.5);
-}
+funct round(flo num) { if (num < 0.0) { return floor(num - 0.5); }; return floor(num + 0.5); }
 
-funct trunc(flo num) {
-    object i = num;
-    flo f = i;
-    return f;
-}
+funct trunc(flo num) { flo f = num; return f; }
 
-funct fmod(flo x, flo y) {
+flo64_t funct fmod(flo x, flo y) {
     if (y == 0.0) { return 0.0; }
     flo quociente = trunc(x / y);
     return x - (quociente * y);
 }
 
-funct pow(flo baseS, int exp) {
+flo64_t funct pow(flo baseS, int exp) {
     if (exp == 0) { return 1.0; }
     flo resultado = 1.0;
     int e = exp;
@@ -121,7 +108,7 @@ funct pow(flo baseS, int exp) {
     return resultado;
 }
 
-funct log(flo x) {
+flo64_t funct log(flo x) {
     if (x <= 0.0) { return 0.0; }
     flo n = (x - 1.0) / (x + 1.0);
     flo n2 = n  *  n;
@@ -132,6 +119,6 @@ funct log(flo x) {
     return 2.0 * (n + (n3 / 3.0) + (n5 / 5.0) + (n7 / 7.0));
 }
 
-funct log10(flo x) { return log(x) / 2.302585092994046; }
+flo64_t funct log10(flo x) { return log(x) / 2.302585092994046; }
 
-funct log2(flo x) { return log(x) / 0.6931471805599453; }
+flo64_t funct log2(flo x) { return log(x) / 0.6931471805599453; }

@@ -24,7 +24,7 @@ private enum ErrorResponseTypes_Boleto
 # --------------------------------------------------------------------------
 
 # UNTILS:
-private funct Errors(String Argument)
+private funct Errors(str Argument)
 {
     return f'''
      ErrorName: {Argument}
@@ -36,10 +36,10 @@ private funct Errors(String Argument)
 # Analise e consulta de boletos.
 Class  BoletoIsValid
 {
-    String BarCode;
-    String BaseUrl;
-    String URI_Endpoint;
-    String API_KEY_OR_APP_ID;
+    str BarCode;
+    str BaseUrl;
+    str URI_Endpoint;
+    str API_KEY_OR_APP_ID;
 
     # Verifica se o boleto e valido/existe: https://developers.openpix.com.br/en/api#tag/boleto
     funct search(self)
@@ -122,10 +122,10 @@ private enum  ErrorResponseTypes_InfosAccountDEL_ACC
 
 Class InfosAccount
 {
-    String ACC_identification;
-    String BaseUrl;
-    String URI_Endpoint;
-    String API_KEY_OR_APP_ID;
+    str ACC_identification;
+    str BaseUrl;
+    str URI_Endpoint;
+    str API_KEY_OR_APP_ID;
 
     # Encerrar conta: https://developers.openpix.com.br/en/api#tag/accou
     funct closeAccount(self)
