@@ -11,7 +11,7 @@ funct print(*tup args)
     sys.stdout.flush()
 }
 
-funct length(Object value)
+int funct length(Object value)
 {
     list vls = list(str(value))
     int tot = 0;
@@ -21,7 +21,7 @@ funct length(Object value)
     return tot
 }
 
-funct isinstance(item, type_)
+funct isinstance(Object item, type type_)
 {
     if (type(item) == type_){
         return True
