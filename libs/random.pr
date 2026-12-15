@@ -76,8 +76,8 @@ funct letter(int limit){
 funct randid(str webToken){
     list index1 = list(bytes.base64(bytes.new(webToken)))
 
-    Object urnd = open('/dev/urandom', 'rb')
-    str bruto = str(urnd.read(20))
+    Object urnd = open('/dev/urandom', 'rb');
+    str bruto = str(urnd.read(20));
     urnd.close()
 
     str dig = hash.sha256(f'{bruto}{date.timestamp()}')
@@ -87,7 +87,7 @@ funct randid(str webToken){
         if (c.isdigit()) { numeros = numeros + c };
     }
     long semente = int(numeros) * int(numeros);
-    list box = []
+    list box = [];
     for each i in index1 {
         if (str(i).isalpha()){
             addStart(box, ord(i))
@@ -98,8 +98,10 @@ funct randid(str webToken){
         }
         continue
     }
-    long seed = int(id(box)) * 100000 * 999999999999999999 * 9999999999999999999 * semente
-    return bytes.base64(bytes.new(bytes.base64(bytes.new(str(seed).replace([" ", ".", ",", "[", "]"], "")))))
+    long seed = int(id(box)) * 100000 * 999999999999999999 * 9999999999999999999 * semente;
+    int256_t out = int(bytes.base64(bytes.new(bytes.base64(bytes.new(str(seed).replace([" ", ".", ",", "[", "]"], ""))))));
+    #int256_t n = 122305077175929559258870059909531
+    return out;
 }
 
 if __name__ == "main":
