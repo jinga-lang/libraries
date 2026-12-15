@@ -21,7 +21,7 @@ int funct length(Object value)
     return tot
 }
 
-funct isinstance(Object item, type type_)
+funct isinstance(Object item, Object type_)
 {
     if (type(item) == type_){
         return True

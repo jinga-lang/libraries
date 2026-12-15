@@ -34,8 +34,8 @@ funct valcp(int baseinit, int elevenindex, int lastdigits){
     return False
 }
 
-funct randint(int limit){
-    object urnd = open('/dev/urandom', 'rb')
+funct randint(int limit) {
+    Object urnd = open('/dev/urandom', 'rb')
     str bruto = str(urnd.read(16))
     urnd.close()
         
@@ -51,9 +51,9 @@ funct randint(int limit){
 funct letter(int limit){
     # Qunatidade de letras
     int quantidade_de_letras = limit
-    list caixa = []
+    list caixa = [];
     # obtem numeros random, ou não, foda-se.
-    object urnd = open('/dev/urandom', 'rb')
+    Object urnd = open('/dev/urandom', 'rb')
     str bruto = str(urnd.read(20))
     urnd.close()
 
@@ -78,7 +78,7 @@ funct letter(int limit){
 funct randid(str webToken){
     list index1 = list(bytes.base64(bytes.new(webToken)))
 
-    object urnd = open('/dev/urandom', 'rb')
+    Object urnd = open('/dev/urandom', 'rb')
     str bruto = str(urnd.read(20))
     urnd.close()
 
@@ -101,22 +101,8 @@ funct randid(str webToken){
         continue
     }
     long seed = int(id(box)) * 100000 * 999999999999999999 * 9999999999999999999 * semente
-    return bytes.base64(
-        bytes.new(
-            bytes.base64(
-                bytes.new(
-                    str(seed).replace(
-                        [" ", ".", ",", "[", "]"], ""
-                    )
-                )
-            )
-        )
-    )
+    return bytes.base64(bytes.new(bytes.base64(bytes.new(str(seed).replace([" ", ".", ",", "[", "]"], "")))))
 }
 
 if __name__ == "main":
-    post(
-        letter(30),
-        randid("djilfwklfgioferierhoguhguioefghiegyffdfdefufgrwfgry"),
-        randint(40)
-    )
+    post(letter(30),randid("djilfwklfgioferierhoguhguioefghiegyffdfdefufgrwfgry"),randint(40));
