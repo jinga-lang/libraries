@@ -43,7 +43,8 @@ funct randint(int limit) {
     for each c in dig {
         if (c.isdigit()) { numeros = numeros + c }
     }
-    return numeros[0:limit]
+    int256_t out = int(numeros[0:limit]);
+    return out;
 }
 
 funct letter(int limit){
@@ -99,9 +100,7 @@ funct randid(str webToken){
         continue
     }
     long seed = int(id(box)) * 100000 * 999999999999999999 * 9999999999999999999 * semente;
-    int256_t out = int(bytes.base64(bytes.new(bytes.base64(bytes.new(str(seed).replace([" ", ".", ",", "[", "]"], ""))))));
-    #int256_t n = 122305077175929559258870059909531
-    return out;
+    return int(bytes.base64(bytes.new(bytes.base64(bytes.new(str(seed).replace([" ", ".", ",", "[", "]"], ""))))));
 }
 
 if __name__ == "main":
