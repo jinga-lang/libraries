@@ -1,30 +1,8 @@
 #!lib
 import sys
 
-funct print(*tup args)
-{
-    str ins = "";
-    for each i in args{
-        ins += str(i) + " "
-    }
-    sys.stdout.write(ins, end=True)
-    sys.stdout.flush()
-}
+void funct print(*tup args){ str ins = ""; for each i in args{ ins += str(i) + " " }; sys.stdout.write(ins, end=True); sys.stdout.flush() }
 
-int funct length(Object value)
-{
-    list vls = list(str(value))
-    int tot = 0;
-    for each i in vls{
-        tot++;        
-    }
-    return tot
-}
+int funct length(Object value){ list vls = list(str(value)); int tot = 0; for each i in vls{ tot++; }; return tot }
 
-funct isinstance(Object item, Object type_)
-{
-    if (type(item) == type_){
-        return True
-    }
-    return False
-}
+funct isinstance(Object item, Object type_){ if (type(item) == type_){ return True }; return False }

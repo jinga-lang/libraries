@@ -16,7 +16,7 @@ import regex
 import json
 
 
-public class SwaggerBuilder {
+class SwaggerBuilder {
     funct __init__(self, target) {
         self.target = target
         self.info = { "title": "API", "version": "1.0.0" }
@@ -33,43 +33,43 @@ public class SwaggerBuilder {
     }
 
     # ── info (encadeável) ──────────────────────────────────────────────
-    public funct title(self, v) {
+    funct title(self, str v) {
         self.info["title"] = v
         return self
     }
 
-    public funct description(self, v) {
+    funct description(self, str v) {
         self.info["description"] = v
         return self
     }
 
-    public funct version(self, v) {
+    funct version(self, str v) {
         self.info["version"] = v
         return self
     }
 
-    public funct authorContact(self) {
+    funct authorContact(self) {
         return self
     }
 
-    public funct email(self, v) {
+    funct email(self, str v) {
         self.contact["email"] = v
         return self
     }
 
-    public funct name(self, v) {
+    funct name(self, str v) {
         self.contact["name"] = v
         return self
     }
 
-    public funct number(self, v) {
+    funct number(self, str v) {
         self.contact["x-phone"] = v
         return self
     }
 
     # ── saída (config) ─────────────────────────────────────────────────
-    public funct newDoc(self, folder_name=".", contracts=Null) {
-        self.doc_folder = folder_name
+    funct newDoc(self, str folder_name=".", contracts=Null) {
+        self.doc_folder = folder_name;
         if contracts != Null {
             self.has_contracts = True
             self.contracts_dir = contracts[0]
@@ -80,22 +80,22 @@ public class SwaggerBuilder {
         return self
     }
 
-    public funct bundle(self, lang="typescript", router="react_router") {
+    funct bundle(self, str lang="typescript", str router="react_router") {
         self.bundle_lang = lang
         self.bundle_router = router
         self.has_bundle = True
         return self
     }
 
-    public funct metaData(self, file_type=".json", name="openapi") {
+    funct metaData(self, str file_type=".json", str name="openapi") {
         self.file_type = file_type
         self.file_name = name
         return self
     }
 
     # ── rotas do target (estático, via regex) ──────────────────────────
-    public funct _rotas(self) {
-        paths = {}
+    funct _rotas(self) {
+        dict paths = {};
         if not os.exists(self.target) {
             return paths
         }
@@ -133,7 +133,7 @@ public class SwaggerBuilder {
     }
 
     # ── contratos (opcional): @rota -> requestBody ─────────────────────
-    public funct _aplica_contratos(self, paths) {
+    funct _aplica_contratos(self, dict paths) {
         if not self.has_contracts {
             return
         }
@@ -168,7 +168,7 @@ public class SwaggerBuilder {
         }
     }
 
-    public funct spec(self) {
+    funct spec(self) {
         info = { "title": self.info["title"], "version": self.info["version"] }
         if self.info.has("description") {
             info["description"] = self.info["description"]
@@ -182,8 +182,8 @@ public class SwaggerBuilder {
     }
 
     # ── cliente TS (uma função por rota) ───────────────────────────────
-    public funct _cliente(self, esp) {
-        L = "// cliente gerado por swagger (" + self.bundle_lang + " / " + self.bundle_router + ")\n"
+    funct _cliente(self, list esp) {
+        str L = "// cliente gerado por swagger (" + self.bundle_lang + " / " + self.bundle_router + ")\n"
         L += "const BASE = \"\";\n\n"
         L += "async function _req(method, path, body) {\n"
         L += "  const r = await fetch(BASE + path, {\n"
@@ -193,9 +193,9 @@ public class SwaggerBuilder {
         L += "  });\n  return r.json();\n}\n\n"
         rr = ""
         for each path in esp["paths"].keys() {
-            segs = regex.findall("[A-Za-z0-9]+", path)
-            ts_path = regex.sub("\\{(\\w+)\\}", "${\\1}", path)
-            rr_path = regex.sub("\\{(\\w+)\\}", ":\\1", path)
+            list segs = regex.findall("[A-Za-z0-9]+", path)
+            str ts_path = regex.sub("\\{(\\w+)\\}", "${\\1}", path)
+            str rr_path = regex.sub("\\{(\\w+)\\}", ":\\1", path)
             for each mt in esp["paths"][path].keys() {
                 fn = mt
                 for each s in segs {
@@ -224,8 +224,8 @@ public class SwaggerBuilder {
     }
 
     # ── UI pro browser ─────────────────────────────────────────────────
-    public funct _html(self, spec_file) {
-        h = "<!DOCTYPE html>\n<html lang=\"pt-br\">\n<head>\n"
+    funct _html(self, Object spec_file) {
+        str h = "<!DOCTYPE html>\n<html lang=\"pt-br\">\n<head>\n"
         h += "  <meta charset=\"utf-8\">\n"
         h += "  <title>" + self.info["title"] + " - Swagger UI</title>\n"
         h += "  <link rel=\"stylesheet\" href=\"https://unpkg.com/swagger-ui-dist/swagger-ui.css\">\n"
@@ -237,8 +237,8 @@ public class SwaggerBuilder {
     }
 
     # ── gera tudo ──────────────────────────────────────────────────────
-    public funct SwaggerGEN(self) {
-        esp = self.spec()
+    funct SwaggerGEN(self) {
+        Object esp = self.spec()
         os.mkdir(self.doc_folder, exist_ok=True)
         spec_file = self.file_name + self.file_type
         os.writeFile(self.doc_folder + "/" + spec_file, json.stringify(esp))
@@ -251,6 +251,4 @@ public class SwaggerBuilder {
 }
 
 
-static funct infos(target="") {
-    return SwaggerBuilder(target)
-}
+static funct infos(str target="") { return SwaggerBuilder(target) }
