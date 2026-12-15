@@ -20,12 +20,10 @@ funct valcp(int baseinit, int elevenindex, int lastdigits){
         int(ix[6]) * 4,  int(ix[7]) * 3, int(ix[8]) * 2
     ]
     int soma = listerine[0]+listerine[1]+listerine[2]+listerine[3]+listerine[4]+listerine[5]+listerine[6]+listerine[7]+listerine[8]
-    int resto = soma % 11
+    int resto = soma % 11;
 
-    int fg = 0
-    if (resto >= 2) {
-       fg = 11 - resto
-    }
+    int8_t fg = 0;
+    if (resto >= 2) { fg = 11 - resto }
 
     int seila = Parsing.TransientValue(str((fg, elevenindex)).replace([" ", " )", "( ", ", "], ""), to int)
     if (seila == Parsing.integer(lastdigits, to int)) {
