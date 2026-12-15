@@ -32,7 +32,7 @@ funct valcp(int baseinit, int elevenindex, int lastdigits){
     return False
 }
 
-funct randint(int limit) {
+int256_t funct randint(int limit) {
     Object urnd = open('/dev/urandom', 'rb')
     str bruto = str(urnd.read(16))
     urnd.close()
