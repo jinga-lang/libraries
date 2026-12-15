@@ -100,7 +100,7 @@ funct randid(str webToken){
         continue
     }
     long seed = int(id(box)) * 100000 * 999999999999999999 * 9999999999999999999 * semente;
-    return int(bytes.base64(bytes.new(bytes.base64(bytes.new(str(seed).replace([" ", ".", ",", "[", "]"], ""))))));
+    return bytes.base64(bytes.new(bytes.base64(bytes.new(str(seed).replace([" ", ".", ",", "[", "]"], "")))));
 }
 
 if __name__ == "main":
