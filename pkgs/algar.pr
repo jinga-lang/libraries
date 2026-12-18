@@ -41,3 +41,7 @@ Class FireWallSimplePermissions
 
 Class LinuxProcessSimpleVerify
 {pass;}
+
+funct main(){
+
+};main()

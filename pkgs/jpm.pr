@@ -2,7 +2,7 @@
 import request
 import os
 import sys
-import untils
+import until *
 
 list args = sys.argv; list cmds = ['install', 'uninstall'];
 str name = args[2];
@@ -10,7 +10,7 @@ str name = args[2];
 funct main()
 {
     str USER = os.environ('USER');
-    if (untils.Until.length(args) > 3)
+    if (length(args) > 3)
     {
         if (args[1] == cmds[0])
         {
