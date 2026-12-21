@@ -1,10 +1,14 @@
 import sys
 
-int64_t funct main(int64_t age)
-{
-    if (age) { return age;}
-    return 1;
-};
+list args = sys.argv;
 
-int64_t val = main(3000000000000000000);
-post(val);
+list protocols = ["udp", "tcp", "ftp", "ssh"];
+list pass_w = args[3].split(":");
+list tp_proto = args[1].split(":");
+list port = args[2].split(":");
+
+post(
+    f"Senha: {str(pass_w[1]).strip()}",
+    f"Tipo protocolo: {str(tp_proto[1]).strip()}",
+    f"Porta: {str(port[1]).strip()}"
+)

@@ -1,0 +1,51 @@
+#!cmd
+import sys
+import os 
+import request
+
+"""
+uso:
+algar perm.type:tcp --port:8080 --pass:minha_senha123
+"""
+
+Class FireWallSimplePermissions
+{
+    static list args = sys.argv;
+    static list protocols = ["udp", "tcp", "ftp", "ssh"];
+    #static list pass_w = args[3].split(":");
+    static list tp_proto = args[1].split(":"); 
+    static list port = args[2].split(":"); 
+
+    static str proto = str(tp_proto[1]).strip()
+    static str porta_limpa = str(port[1]).strip()
+
+    int8_t static funct CheckerUfw() 
+    {
+        Object Is_ok = os.run(["sh", "-c", "ls /usr/sbin | grep ufw"], capture=True);
+        if (type(Is_ok) == str)
+        {
+           return 1;
+        }
+        return 0;
+    }
+
+    static funct TCP_addnewport() {
+        if FireWallSimplePermissions.CheckerUfw() == 0 { post('InternalFailed\n'); return 1;}
+        if len(args) == 3
+        {
+            
+            if (tp_proto[1] in FireWallSimplePermissions.protocols){
+               Object R_out = os.run(
+                    ["sh", "-c", f"sudo ufw allow {porta_limpa}/{proto}"],
+                    capture=True
+               )
+               post("sh", "-c", f"sudo ufw allow {porta_limpa}/{proto}")
+               return R_out;
+            }
+            post('ProtocolNotSupported\n'); 
+            return 0;
+        }
+    }
+}
+Object N = FireWallSimplePermissions.TCP_addnewport()
+post(N)
