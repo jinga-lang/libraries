@@ -42,8 +42,8 @@ Class FireWallSimplePermissions
                post("sh", "-c", f"sudo ufw allow {porta_limpa}/{proto}")
                return R_out;
             }
-            post('ProtocolNotSupported\n'); 
-            return 0;
+            post(f'ProtocolNotSupported: {proto}'); 
+            sys.exit()
         }
     }
 }
