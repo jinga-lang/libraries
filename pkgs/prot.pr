@@ -5,7 +5,7 @@ import request
 
 """
 uso:
-prot perm.type:tcp --port:8080
+prot type:tcp --port:8080
 """
 
 Class FireWallSimplePermissions
