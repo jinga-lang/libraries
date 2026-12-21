@@ -5,7 +5,7 @@ import request
 
 """
 uso:
-algar perm.type:tcp --port:8080 --pass:minha_senha123
+prot perm.type:tcp --port:8080
 """
 
 Class FireWallSimplePermissions
@@ -16,6 +16,7 @@ Class FireWallSimplePermissions
     static list tp_proto = args[1].split(":"); 
     static list port = args[2].split(":"); 
 
+    # Não coloquei direto na linha 40 por questão de organizar mesmo.
     static str proto = str(tp_proto[1]).strip()
     static str porta_limpa = str(port[1]).strip()
 
