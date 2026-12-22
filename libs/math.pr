@@ -28,12 +28,7 @@ funct cos(flo num) {
     return 1.0 - (x2 / 2.0) + (x4 / 24.0) - (x6 / 720.0);
 }
 
-funct tan(flo num) {
-    flo s = sin(num);
-    flo c = cos(num);
-    if (c == 0.0) { return 0.0; } 
-    return s / c;
-}
+funct tan(flo num) { flo s = sin(num); flo c = cos(num); if (c == 0.0) { return 0.0; }; return s / c; }
 
 funct sqrt(flo num) {
     if (num <= 0.0) { return 0.0; }
@@ -49,7 +44,6 @@ funct sqrt(flo num) {
 }
 
 funct fabs(flo num) { if (num < 0.0) { return num * -1.0; }; return num; }
-
 funct exp(flo num) { flo x2 = num * num; flo x3 = x2  * num; flo x4 = x3  * num; flo x5 = x4  * num; return 1.0   + num + (x2 / 2.0) + (x3 / 6.0) + (x4 / 24.0) + (x5 / 120.0); }
 
 funct hypot(flo x, flo y) { return sqrt((x * x) + (y * y)); }
@@ -75,13 +69,7 @@ flo64_t funct pow(flo baseS, int exp) {
 }
 
 flo64_t funct log(flo x) {
-    if (x <= 0.0) { return 0.0; }
-    flo n1 = (x - 1.0) / (x + 1.0);
-    flo n2 = n1  * n1;
-    flo n3 = n2  * n1;
-    flo n5 = n3  * n2;
-    flo n7 = n5  * n2;
-    
+    if (x <= 0.0) { return 0.0; }; flo n1 = (x - 1.0) / (x + 1.0); flo n2 = n1  * n1; flo n3 = n2  * n1; flo n5 = n3  * n2; flo n7 = n5  * n2;  
     return 2.0 * (n1 + (n3 / 3.0) + (n5 / 5.0) + (n7 / 7.0));
 }
 
