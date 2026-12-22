@@ -54,11 +54,8 @@ funct fabs(flo num) {
 }
 
 funct exp(flo num) {
-    flo x2 = num * num;
-    flo x3 = x2 *  num;
-    flo x4 = x3 *  num;
-    flo x5 = x4 *  num;
-    return 1.0 +   num + (x2 / 2.0) + (x3 / 6.0) + (x4 / 24.0) + (x5 / 120.0);
+    flo x2 = num * num; flo x3 = x2  * num; flo x4 = x3  * num; flo x5 = x4  * num;
+    return 1.0   + num + (x2 / 2.0) + (x3 / 6.0) + (x4 / 24.0) + (x5 / 120.0);
 }
 
 funct hypot(flo x, flo y) { return sqrt((x * x) + (y * y)); }
@@ -84,11 +81,9 @@ funct ceil(flo num) {
 }
 
 funct round(flo num) { if (num < 0.0) { return floor(num - 0.5); }; return floor(num + 0.5); }
-
 funct trunc(flo num) { flo f = num; return f; }
 
 flo64_t funct fmod(flo x, flo y) { if (y == 0.0) { return 0.0; }; flo quociente = trunc(x / y); return x - (quociente * y); }
-
 flo64_t funct pow(flo baseS, int exp) {
     if (exp == 0) { return 1.0; }
     flo resultado = 1.0;
