@@ -3,56 +3,21 @@ flo64_t M_PI    = 3.14159265358979323846;
 flo64_t M_E     = 2.71828182845904523536; 
 flo64_t M_SQRT2 = 1.41421356237309504880;
 
-funct sin(flo num) {
-    flo rad = num * (3.14159265 / 180.0); 
-    while (rad > 3.14159265) { rad = rad - 6.2831853; }
-    while (rad < -3.14159265) { rad = rad + 6.2831853; }
-   
-    flo x2 = rad * rad;
-    flo x3 = x2  * rad;
-    flo x5 = x3  * x2;
-    flo x7 = x5  * x2;
-    
-    return rad - (x3 / 6.0) + (x5 / 120.0) - (x7 / 5040.0);
-}
+funct sin( flo num) { flo rad = num * (3.14159265 / 180.0); while (rad > 3.14159265) { rad = rad - 6.2831853; }; while (rad < -3.14159265) { rad = rad + 6.2831853; }; flo x2 = rad * rad; flo x3 = x2  * rad; flo x5 = x3  * x2; flo x7 = x5  * x2; return rad - (x3 / 6.0) + (x5 / 120.0) - (x7 / 5040.0); }
+funct cos( flo num) { flo rad = num * (3.14159265 / 180.0); while (rad > 3.14159265) { rad = rad - 6.2831853; }; while (rad < -3.14159265) { rad = rad + 6.2831853; }; flo x2 = rad * rad; flo x4 = x2  * x2; flo x6 = x4  * x2; return 1.0 - (x2 / 2.0) + (x4 / 24.0) - (x6 / 720.0);}
+funct tan( flo num) { flo s = sin(num); flo c = cos(num); if (c == 0.0) { return 0.0; }; return s / c; }
+funct sqrt(flo num) { if (num <= 0.0) { return 0.0; }; flo x = num; flo raiz = 0.0; int i = 0; while (i < 10) { flo raiz = 0.5 * (x + (num / x)); x = raiz; i = i + 1; }; return raiz; }
 
-funct cos(flo num) {
-    flo rad = num * (3.14159265 / 180.0); 
-    while (rad > 3.14159265) { rad = rad - 6.2831853; }
-    while (rad < -3.14159265) { rad = rad + 6.2831853; }
-   
-    flo x2 = rad * rad;
-    flo x4 = x2  * x2;
-    flo x6 = x4  * x2;
-    
-    return 1.0 - (x2 / 2.0) + (x4 / 24.0) - (x6 / 720.0);
-}
-
-funct tan(flo num) { flo s = sin(num); flo c = cos(num); if (c == 0.0) { return 0.0; }; return s / c; }
-
-funct sqrt(flo num) {
-    if (num <= 0.0) { return 0.0; }
-    flo x = num;
-    flo raiz = 0.0;
-    int i = 0;
-    while (i < 10) {
-        raiz = 0.5 * (x + (num / x));
-        x = raiz;
-        i = i + 1;
-    }
-    return raiz;
-}
-
-funct fabs( flo num ) { if (num < 0.0) { return num * -1.0; }; return num; }
-funct exp ( flo num ) { flo x2 = num * num; flo x3 = x2  * num; flo x4 = x3  * num; flo x5 = x4  * num; return 1.0   + num + (x2 / 2.0) + (x3 / 6.0) + (x4 / 24.0) + (x5 / 120.0); }
-
+funct fabs(  flo num ) { if (num < 0.0) { return num * -1.0; }; return num; }
+funct exp (  flo num ) { flo x2 = num * num; flo x3 = x2  * num; flo x4 = x3  * num; flo x5 = x4  * num; return 1.0   + num + (x2 / 2.0) + (x3 / 6.0) + (x4 / 24.0) + (x5 / 120.0); }
 funct hypot( flo x, flo y) { return sqrt((x * x) + (y * y)); }
 funct floor( flo num ) { flo f = num; if (num < 0.0) { if (num != f) { return f - 1.0; } }; return f; }
+
 funct ceil ( flo num ) { flo f = num; if (num > 0.0) { if (num != f) { return f + 1.0; } }; return f; }
 funct round( flo num ) { if (num < 0.0) { return floor(num - 0.5); }; return floor(num + 0.5); }
 funct trunc( flo num ) { flo f = num; return f; }
-
 flo64_t funct fmod(flo x, flo y) { if (y == 0.0) { return 0.0; }; flo quociente = trunc(x / y); return x - (quociente * y); }
+
 flo64_t funct pow(flo baseS, int exp) {
     if (exp == 0) { return 1.0; }
     flo resultado = 1.0;
