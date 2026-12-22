@@ -87,11 +87,7 @@ funct round(flo num) { if (num < 0.0) { return floor(num - 0.5); }; return floor
 
 funct trunc(flo num) { flo f = num; return f; }
 
-flo64_t funct fmod(flo x, flo y) {
-    if (y == 0.0) { return 0.0; }
-    flo quociente = trunc(x / y);
-    return x - (quociente * y);
-}
+flo64_t funct fmod(flo x, flo y) { if (y == 0.0) { return 0.0; }; flo quociente = trunc(x / y); return x - (quociente * y); }
 
 flo64_t funct pow(flo baseS, int exp) {
     if (exp == 0) { return 1.0; }
@@ -104,22 +100,20 @@ flo64_t funct pow(flo baseS, int exp) {
         resultado = resultado * baseS;
         i = i + 1;
     }
-    
     if (exp < 0) { return 1.0 / resultado; }
     return resultado;
 }
 
 flo64_t funct log(flo x) {
     if (x <= 0.0) { return 0.0; }
-    flo n = (x - 1.0) / (x + 1.0);
-    flo n2 = n  *  n;
-    flo n3 = n2 *  n;
-    flo n5 = n3 * n2;
-    flo n7 = n5 * n2;
+    flo n1 = (x - 1.0) / (x + 1.0);
+    flo n2 = n1  * n1;
+    flo n3 = n2  * n1;
+    flo n5 = n3  * n2;
+    flo n7 = n5  * n2;
     
-    return 2.0 * (n + (n3 / 3.0) + (n5 / 5.0) + (n7 / 7.0));
+    return 2.0 * (n1 + (n3 / 3.0) + (n5 / 5.0) + (n7 / 7.0));
 }
 
 flo64_t funct log10(flo x) { return log(x) / 2.302585092994046; }
-
 flo64_t funct log2(flo x) { return log(x) / 0.6931471805599453; }

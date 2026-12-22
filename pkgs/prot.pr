@@ -31,7 +31,7 @@ Class FireWallSimplePermissions
     }
 
     static funct TCP_addnewport() {
-        if FireWallSimplePermissions.CheckerUfw() == 0 { post('InternalFailed\n'); return 1;}
+        if FireWallSimplePermissions.CheckerUfw() == 0 { post('InternalFailed\n'); sys.exit();}
         if len(args) == 3
         {
             
@@ -48,5 +48,6 @@ Class FireWallSimplePermissions
         }
     }
 }
-Object N = FireWallSimplePermissions.TCP_addnewport()
-post(N)
+
+if __name__ == "main":
+   Object N = FireWallSimplePermissions.TCP_addnewport(); post(N)
