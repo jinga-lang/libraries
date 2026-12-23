@@ -1,0 +1,13 @@
+from '../../framework/html' import H
+from '../../framework/jsx' import _JsxTag, _JsxComp, _JsxFrag, _JsxSpread, ParaCada
+from '../../framework/tags' import Div, H1, P, Ul, Li, Span
+
+funct Render(dict Ctx) {
+    Itens = ["a", "b"];
+    return 
+    <Div class="pagina">
+        <H1>Ola, {Ctx["path"]}</H1>
+        <Ul>{ParaCada(Itens, funct(I) { return <Li>{I}</Li> })}</Ul>
+        <>fragmento</>
+    </Div>
+}

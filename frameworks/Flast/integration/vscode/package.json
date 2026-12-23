@@ -1,0 +1,39 @@
+{
+  "name": "flast-fhx",
+  "displayName": "Flast — FHX (Jinga + JSX)",
+  "description": "Syntax highlighting and language server for Flast .fhx files (Jinga with JSX).",
+  "version": "0.1.0",
+  "publisher": "flast",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:fhx"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "fhx",
+        "aliases": ["FHX", "fhx"],
+        "extensions": [".fhx"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "fhx",
+        "scopeName": "source.fhx",
+        "path": "./syntaxes/fhx.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "echo ok"
+  },
+  "dependencies": {}
+}

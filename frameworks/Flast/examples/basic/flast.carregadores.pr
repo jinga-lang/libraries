@@ -1,0 +1,37 @@
+# GERADO por `jinga tools/flast-build.pr` — nao edite a mao.
+from './framework/flast' import _RegistraPage, _RegistraRoute, _RegistraLayout, _RegistraLoading, _RegistraError, _RegistraNotfound, _RegistraMiddleware, _RegistraRedirect
+from './framework/flast' import _DefineAppDir
+from './flast.gerado/app/docs/[...Slug]/page.pr' import Render as R_0
+from './flast.gerado/app/old/route.301.pr' import Destino as D_1
+from './flast.gerado/app/jsx/page.pr' import Render as R_2
+from './flast.gerado/app/(marketing)/sobre/page.pr' import Render as R_3
+from './flast.gerado/app/erro/page.pr' import Render as R_4
+from './flast.gerado/app/admin/middleware.pr' import Handle as H_5, Filtro as F_5
+from './flast.gerado/app/admin/page.pr' import Render as R_6
+from './flast.gerado/app/users/[Id]/page.pr' import Render as R_7
+from './flast.gerado/app/api/items/[Id]/route.pr' import Get as V_8_Get, Delete as V_8_Delete
+from './flast.gerado/app/api/hello/route.pr' import Get as V_9_Get, Post as V_9_Post
+from './flast.gerado/app/error.pr' import Render as R_10
+from './flast.gerado/app/layout.pr' import Render as R_11
+from './flast.gerado/app/loading.pr' import Render as R_12
+from './flast.gerado/app/not-found.pr' import Render as R_13
+from './flast.gerado/app/page.pr' import Render as R_14
+
+funct Carregar() {
+    _DefineAppDir("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app")
+    _RegistraPage("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/docs/[...Slug]/page.pr", R_0)
+    _RegistraRedirect("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/old/route.301.pr", D_1)
+    _RegistraPage("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/jsx/page.pr", R_2)
+    _RegistraPage("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/(marketing)/sobre/page.pr", R_3)
+    _RegistraPage("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/erro/page.pr", R_4)
+    _RegistraMiddleware("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/admin/middleware.pr", H_5, F_5)
+    _RegistraPage("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/admin/page.pr", R_6)
+    _RegistraPage("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/users/[Id]/page.pr", R_7)
+    _RegistraRoute("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/api/items/[Id]/route.pr", {"get": V_8_Get, "delete": V_8_Delete})
+    _RegistraRoute("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/api/hello/route.pr", {"get": V_9_Get, "post": V_9_Post})
+    _RegistraError("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/error.pr", R_10)
+    _RegistraLayout("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/layout.pr", R_11)
+    _RegistraLoading("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/loading.pr", R_12)
+    _RegistraNotfound("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/not-found.pr", R_13)
+    _RegistraPage("/home/kleber/Projetos/libraries/frameworks/Flast/examples/basic/flast.gerado/app/page.pr", R_14)
+}
